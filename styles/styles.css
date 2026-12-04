@@ -18,6 +18,8 @@
   --text-color: #131313;
   --link-color: #3b63fb;
   --link-hover-color: #1d3ecf;
+  --navy-color: #1d2b53;
+  --border-color: #e3e6ee;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -334,4 +336,53 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* users section heading */
+main .section.users-container .default-content-wrapper h2 {
+  margin-bottom: 8px;
+  font-size: var(--heading-font-size-l);
+}
+
+main .section.users-container .default-content-wrapper h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background-color: var(--link-color);
+}
+
+main .section.users-container .default-content-wrapper p {
+  color: var(--dark-color);
+}
+
+main .section.dark {
+  background: linear-gradient(135deg, #0b1220 0%, var(--navy-color) 55%, #2a3f8f 100%);
+  color: white;
+  margin: 0 0 40px;
+  padding: 56px 0;
+}
+
+main .section.dark .default-content-wrapper :is(h1, h2, h3, p) {
+  color: white;
+}
+
+main .section.dark .default-content-wrapper h1 {
+  margin-top: 0;
+}
+
+/* a heading directly after the page title reads as an eyebrow label */
+main .section.dark .default-content-wrapper h1 + h2 {
+  margin: 32px 0 16px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+main .section.dark .default-content-wrapper a:any-link {
+  color: #a9bcff;
 }
