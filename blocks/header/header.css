@@ -142,15 +142,49 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+header .nav-brand .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header nav .nav-brand p {
+  line-height: 0;
+}
+
+header nav .nav-brand .icon {
+  width: auto;
+  height: 40px;
 }
 
 header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+  width: auto;
+  height: 100%;
+}
+
+header nav .nav-brand :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  header .nav-brand .default-content-wrapper {
+    gap: 16px;
+  }
+
+  header nav .nav-brand .icon {
+    height: 56px;
+  }
+
+  header nav .nav-brand :is(h1, h2, h3, h4, h5, h6) {
+    font-size: var(--heading-font-size-m);
+  }
 }
 
 /* sections */
