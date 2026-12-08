@@ -126,13 +126,38 @@ function buildAutoBlocks(main) {
 }
 
 /**
+ * Rewrites a link whose text is a code block: the code becomes the href
+ * and the rest of the paragraph text becomes the link text.
+ * e.g. <p>EDS <a href="/x"><code>https://host/x</code></a></p>
+ *   -> <p><a href="https://host/x">EDS</a></p>
+ * @param {HTMLAnchorElement} a The link element
+ * @param {HTMLParagraphElement} p The paragraph containing the link
+ */
+function rewriteCodeLink(a, p) {
+  const code = a.querySelector('code');
+  const href = code?.textContent.trim();
+  if (!href || href !== a.textContent.trim()) return;
+  try {
+    // eslint-disable-next-line no-new
+    new URL(href, window.location);
+  } catch {
+    return;
+  }
+  const label = p.textContent.replace(a.textContent, '').replace(/\s+/g, ' ').trim();
+  a.href = href;
+  a.textContent = label || href;
+  p.replaceChildren(a);
+}
+
+/**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
  */
 function decorateButtons(main) {
   main.querySelectorAll('p a[href]').forEach((a) => {
-    a.title = a.title || a.textContent;
     const p = a.closest('p');
+    rewriteCodeLink(a, p);
+    a.title = a.title || a.textContent;
     const text = a.textContent.trim();
 
     // quick structural checks
